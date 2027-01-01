@@ -1,5 +1,7 @@
 # wasm-api: Your Go functions in the browser
 
+**[Example](https://sornisith.github.io/example/wasm-api)**
+
 A page calls Go functions like normal JavaScript. The program loads at the first call and runs beside the page, so the page stays fast. Use it to check files or calculate without a server.
 
 ## Configuration
