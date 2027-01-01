@@ -1,0 +1,8 @@
+[{
+  "method": "GET",
+  "path": "/wasm/worker.js",
+  "label": "Worker",
+  "description": "Runs one Go program beside the page",
+  "expect_status": 200,
+  "expect_body": "importScripts"
+}]

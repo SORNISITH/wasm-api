@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wasm-api</title>
+<style>:root{color-scheme:light dark}body{max-width:40rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui,sans-serif}label{display:block;font-weight:600}input,button{font:inherit;padding:.5rem}input{width:100%;box-sizing:border-box;margin:.3rem 0 .6rem}output{display:block;min-height:1.5rem;margin:.6rem 0 2rem;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<main part="calc">
+<h1>wasm-api: Go in the browser</h1>
+<p>The Go program loads at the first click. Nothing is sent to the server.</p>
+<form id="prime"><label>Is this a prime number?<input name="n" inputmode="numeric" value="170141183460469231731687303715884105727"></label><button>Check</button><output></output></form>
+<label>SHA-256 of a file<input type="file" id="file"></label><output id="hash"></output>
+</main>
+<script type="module">
+import calc from "/wasm/calc.js"
+const show = async (place, work) => {
+  place.textContent = "..."
+  try { place.textContent = await work() } catch (error) { place.textContent = error.message }
+}
+document.querySelector("#prime").onsubmit = (event) => {
+  event.preventDefault()
+  show(event.target.querySelector("output"), async () => await calc.prime(event.target.n.value) ? "Yes" : "No")
+}
+document.querySelector("#file").onchange = (event) => show(document.querySelector("#hash"), () => calc.hash(null, event.target.files[0]))
+</script>
+</body>
+</html>
